@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WAXML version="1.0" timeUnit="ms" gain="-3dB" controls="false">
+  <AmbientAudio id="AmbientAudio-2" src="audio/Ambientflakt.wav" gain="-2.5dB" output="#Mix4-Ch1" />
+  <AmbientAudio id="AmbientAudio-1" src="audio/Ambientoutside.wav" gain="-12.7dB" output="#Mix4-Ch2" />
+  <Command id="Cmd-1" type="trig" value=".A" />
+  <Var name="var1" mapin="0,1" default="0" id="Var-3" />
+  <Command id="Cmd-2" type="trig" value=".B" />
+  <Command id="Cmd-3" type="trig" value="#AmbientAudio-1" />
+  <Command id="Cmd-4" type="trig" value="#AmbientAudio-2" />
+  <Command id="Cmd-5" type="trig" value="#Stinger-2" />
+  <Command id="Cmd-6" type="trig" value="#Stinger-4" />
+  <Command id="Cmd-7" type="trig" value="#Stinger-5" />
+  <Command id="Cmd-8" type="trig" value=".C" />
+  <Command id="Cmd-9" type="trig" value=".D" />
+  <Composition id="Composition-1" tempo="109.3287">
+    <Section tempo="109.3287" class="D" id="Section-D" syncTo="bar">
+      <Layer id="Layer-27" label="Fillstart 9-JAFUNK_107_drum_fill_party_starter" output="#Mix5-Ch1">
+        <Segment pos="1.1.00" id="Segment-28" label="Fillstart 9-JAFUNK_107_drum_fill_party_starter" length="2.195s">
+          <Option src="audio/Fillstart 9-JAFUNK_107_drum_fill_party_starter.wav" label="Fillstart 9-JAFUNK_107_drum_fill_party_starter" id="Option-40" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-28" label="Fillstart 8-C_piano" output="#Mix5-Ch1">
+        <Segment pos="1.1.00" id="Segment-29" label="Fillstart 8-C_piano" length="2.195s">
+          <Option src="audio/Fillstart 8-C_piano.wav" label="Fillstart 8-C_piano" id="Option-41" />
+        </Segment>
+      </Layer>
+    </Section>
+    <Section tempo="109.3287" class="C" id="Section-C" syncTo="2/4">
+      <Layer id="Layer-20" label="C_bas" loopEnd="9.1.00" output="#Mix1-Ch1, #Mix1-Ch2, #Mix1-Ch3">
+        <Segment pos="1.1.00" id="Segment-21" label="C_bas" length="15.367s">
+          <Option src="audio/Section C/C_bas.wav" label="C_bas" id="Option-33" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-21" label="C_pad" loopEnd="9.1.00" output="#Mix1-Ch2, #Mix1-Ch3, #Mix1-Ch1">
+        <Segment pos="1.1.00" id="Segment-22" label="C_pad" length="15.367s">
+          <Option src="audio/Section C/C_pad.wav" label="C_pad" id="Option-34" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-22" label="C_piano" loopEnd="9.1.00" output="#Mix1-Ch2, #Mix1-Ch3">
+        <Segment pos="1.1.00" id="Segment-23" label="C_piano" length="15.367s">
+          <Option src="audio/Section C/C_piano.wav" label="C_piano" id="Option-35" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-23" label="Loop1 - Rytm" loopEnd="9.1.00" voice="drums" output="#Mix1-Ch3">
+        <Segment pos="1.1.00" id="Segment-24" label="Loop1 - Rytm" length="17.562s">
+          <Option src="audio/Section A/Loop1 - Rytm.wav" label="Loop1 - Rytm" id="Option-36" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-29" label="crash2" output="#Mix2-Ch1">
+        <Segment pos="1.1.00" id="Segment-30" label="crash2" length="2.195s">
+          <Option src="audio/crash2.wav" label="crash2" id="Option-42" />
+        </Segment>
+      </Layer>
+      <Stinger syncTo="0" id="Stinger-14" label="fill4" class="B">
+        <Option src="audio/fill4.wav" label="fill4" id="Option-47" delay="-6/12" />
+      </Stinger>
+      <Stinger syncTo="0" id="Stinger-18" label="Repliktillbakaibutiken3" output="#Mix4-Ch3" blockRetrig="other">
+        <Option src="audio/Repliktillbakaibutiken.mp3" label="Repliktillbakaibutiken" id="Option-53" delay="-11/12" />
+        <Option src="audio/Repliktillbakaibutiken2.mp3" label="Repliktillbakaibutiken2" id="Option-54" delay="-11/12" />
+        <Option src="audio/Repliktillbakaibutiken3.mp3" label="Repliktillbakaibutiken3" id="Option-55" delay="-11/12" />
+      </Stinger>
+    </Section>
+    <Section tempo="109.3287" class="A" id="Section-A" syncTo="2/4">
+      <Layer id="Layer-13" label="Loop1 - Bas:Piano" loopEnd="9.1.00" output="#Mix1-Ch1, #Mix1-Ch2, #Mix1-Ch3">
+        <Segment pos="1.1.00" id="Segment-13" label="Loop1 - Bas:Piano" length="17.562s">
+          <Option src="audio/Section A/Loop1 - Bas:Piano.wav" label="Loop1 - Bas:Piano" id="Option-17" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-14" label="Loop1 - Gitarr" loopEnd="9.1.00" output="#Mix1-Ch3">
+        <Segment pos="1.1.00" id="Segment-14" label="Loop1 - Gitarr" length="17.562s">
+          <Option src="audio/Section A/Loop1 - Gitarr.wav" label="Loop1 - Gitarr" id="Option-18" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-15" label="Loop1 - Rytm" loopEnd="9.1.00" output="#Mix1-Ch2, #Mix1-Ch3" voice="drums">
+        <Segment pos="1.1.00" id="Segment-15" label="Loop1 - Rytm" length="17.562s">
+          <Option src="audio/Section A/Loop1 - Rytm.wav" label="Loop1 - Rytm" id="Option-19" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-17" label="B 11-sb_cymbal_gong">
+        <Segment pos="1.1.00" id="Segment-17" label="B 11-sb_cymbal_gong" length="15.367s">
+          <Option src="audio/SektionB/B 11-sb_cymbal_gong.wav" label="B 11-sb_cymbal_gong" id="Option-28" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-19" label="solosektionA" loopEnd="21.1.00" gain="-17.8dB">
+        <Segment pos="5.1.00" id="Segment-20" label="solosektionA" length="35.123s">
+          <Option src="audio/solosektionA.wav" label="solosektionA" id="Option-32" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-26" label="crash2">
+        <Segment pos="1.1.00" id="Segment-27" label="crash2" length="2.195s">
+          <Option src="audio/crash2.wav" label="crash2" id="Option-39" />
+        </Segment>
+      </Layer>
+      <Stinger syncTo="1" id="Stinger-2" label="replik1amentjena" output="#Mix4-Ch3" pos="-1.1.00">
+        <Option src="audio/replik1amentjena.wav" label="replik1amentjena" id="Option-21" delay="-1/12" />
+      </Stinger>
+      <Stinger id="Stinger-4" label="replik4beatles" syncTo="off" output="#Mix4-Ch3">
+        <Option src="audio/replik4beatles.wav" label="replik4beatles" id="Option-23" delay="NaN/12" />
+      </Stinger>
+      <Stinger syncTo="off" id="Stinger-5" label="replik2betala" output="#Mix4-Ch3">
+        <Option src="audio/replik2betala.wav" label="replik2betala" id="Option-24" />
+      </Stinger>
+      <Stinger id="Stinger-7" label="fill1" class="B" voice="drums">
+        <Option src="audio/fill1.wav" label="fill1" id="Option-26" delay="-6/12" />
+      </Stinger>
+      <Stinger syncTo="0" id="Stinger-16" label="Replikkollabacken" output="#Mix4-Ch3">
+        <Option src="audio/Replikkollabacken.wav" label="Replikkollabacken" id="Option-49" delay="-12/12" />
+      </Stinger>
+    </Section>
+    <Section tempo="109.3287" class="B" id="Section-B" syncTo="2/4">
+      <Layer id="Layer-4" label="B 10-NOIZU_laser_one_shot_03_124" mute="0" output="#Mix3-Ch1">
+        <Segment pos="1.1.00" id="Segment-4" label="B 10-NOIZU_laser_one_shot_03_124" length="15.367s">
+          <Option src="audio/SektionB/B 10-NOIZU_laser_one_shot_03_124.wav" label="B 10-NOIZU_laser_one_shot_03_124" id="Option-4" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-5" label="B 11-sb_cymbal_gong" mute="0" output="#Mix3-Ch1">
+        <Segment pos="1.1.00" id="Segment-5" label="B 11-sb_cymbal_gong" length="15.367s">
+          <Option src="audio/SektionB/B 11-sb_cymbal_gong.wav" label="B 11-sb_cymbal_gong" id="Option-5" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-6" label="B 12-RKU_OFB_122_synth_lead_loop_lost_wet_Dmaj" loopEnd="7.1.00" mute="0" output="#Mix3-Ch1">
+        <Segment pos="1.1.00" id="Segment-6" label="B 12-RKU_OFB_122_synth_lead_loop_lost_wet_Dmaj" length="15.367s">
+          <Option src="audio/SektionB/B 12-RKU_OFB_122_synth_lead_loop_lost_wet_Dmaj.wav" label="B 12-RKU_OFB_122_synth_lead_loop_lost_wet_Dmaj" id="Option-6" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-7" label="B 6-Audio 5 [2026-10-20 155152]" loopEnd="7.1.00" mute="0" output="#Mix3-Ch1">
+        <Segment pos="1.1.00" id="Segment-7" label="B 6-Audio 5 [2026-10-20 155152]" length="15.367s">
+          <Option src="audio/SektionB/B 6-Audio 5 [2026-10-20 155152].wav" label="B 6-Audio 5 [2026-10-20 155152]" id="Option-7" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-8" label="B 7-Audio" loopEnd="7.1.00" mute="0" output="#Mix3-Ch1">
+        <Segment pos="1.1.00" id="Segment-8" label="B 7-Audio" length="15.367s">
+          <Option src="audio/SektionB/B 7-Audio.wav" label="B 7-Audio" id="Option-8" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-9" label="B 8-RARE_ADP_100_bottle_collide" loopEnd="7.1.00" mute="0" output="#Mix3-Ch1">
+        <Segment pos="1.1.00" id="Segment-9" label="B 8-RARE_ADP_100_bottle_collide" length="15.367s">
+          <Option src="audio/SektionB/B 8-RARE_ADP_100_bottle_collide.wav" label="B 8-RARE_ADP_100_bottle_collide" id="Option-9" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-10" label="B 9-BleatAndBowl_119_Kick" loopEnd="7.1.00" mute="0" class="trummor" output="#Mix3-Ch1">
+        <Segment pos="1.1.00" id="Segment-10" label="B 9-BleatAndBowl_119_Kick" length="15.367s">
+          <Option src="audio/SektionB/B 9-BleatAndBowl_119_Kick.wav" label="B 9-BleatAndBowl_119_Kick" id="Option-10" />
+        </Segment>
+      </Layer>
+      <Layer id="Layer-18" label="ambientsektionB.wav" loopEnd="22.1.67" gain="-9.4dB" fadeTime="315.7" mute="0" output="#Mix3-Ch1">
+        <Segment pos="4.1.33" id="Segment-19" label="ambientsektionB" length="41.709s">
+          <Option src="audio/ambientsektionB.wav" label="ambientsektionB" id="Option-30" />
+        </Segment>
+      </Layer>
+      <Stinger syncTo="0" id="Stinger-1" label="skivbladder1">
+        <Option src="audio/skivbladder1.wav" label="skivbladder1" id="Option-11" delay="-8/8" />
+        <Option src="audio/skivbladder2.wav" label="skivbladder2" id="Option-12" delay="-8/8" />
+        <Option src="audio/skivbladder3.wav" label="skivbladder3" id="Option-13" delay="-8/8" />
+        <Option src="audio/skivbladder4.wav" label="skivbladder4" id="Option-14" delay="-8/8" />
+      </Stinger>
+      <Stinger syncTo="0" id="Stinger-8" label="fill1" voice="drums" class="A">
+        <Option src="audio/fill1.wav" label="fill1" id="Option-27" delay="-6/12" />
+      </Stinger>
+      <Stinger id="Stinger-9" label="replik3aktaskivspelare" syncTo="off">
+        <Option src="audio/replik3aktaskivspelare.wav" label="replik3aktaskivspelare" id="Option-31" />
+      </Stinger>
+      <Stinger syncTo="0" id="Stinger-13" label="fill4" class="C">
+        <Option src="audio/fill4.wav" label="fill4" id="Option-46" delay="-6/12" />
+      </Stinger>
+      <Stinger syncTo="0" id="Stinger-15" label="replik3aktaskivspelare" output="#Mix4-Ch3">
+        <Option src="audio/replik3aktaskivspelare.wav" label="replik3aktaskivspelare" id="Option-48" delay="-12/12" />
+      </Stinger>
+      <Stinger syncTo="0" id="Stinger-17" label="Replikschysstskiva3" output="#Mix4-Ch3" blockRetrig="other">
+        <Option src="audio/ReplikSchysstskiva.mp3" label="ReplikSchysstskiva" id="Option-50" delay="-11/12" />
+        <Option src="audio/ReplikSchysstskiva2.mp3" label="ReplikSchysstskiva2" id="Option-51" delay="-11/12" />
+        <Option src="audio/Replikschysstskiva3.mp3" label="Replikschysstskiva3" id="Option-52" delay="-11/12" />
+      </Stinger>
+    </Section>
+  </Composition>
+  <Mixer id="Mixer-3" blend="0.41" transitionTime="441" solo="$var1" output="#Mix2-Ch1" label="A Var1">
+    <Chain id="Mix1-Ch1">
+      <GainNode id="Mix1-Ch1-mute" label="Mute" gain="1" />
+      <StereoPannerNode label="Pan" pan="0" id="StereoPannerNode-7" />
+      <GainNode label="Volume" gain="0dB" id="GainNode-7" />
+    </Chain>
+    <Chain id="Mix1-Ch2">
+      <GainNode id="Mix1-Ch2-mute" label="Mute" gain="1" />
+      <StereoPannerNode label="Pan" pan="0" id="StereoPannerNode-8" />
+      <GainNode label="Volume" gain="0dB" id="GainNode-8" />
+    </Chain>
+    <Chain id="Mix1-Ch3">
+      <GainNode gain="1" id="Mix1-Ch3-mute" label="Mute" />
+      <StereoPannerNode pan="0" label="Pan" id="StereoPannerNode-11" />
+      <GainNode gain="0dB" label="Volume" id="GainNode-11" />
+    </Chain>
+  </Mixer>
+  <Mixer id="Mixer-4" blend="0.34" transitionTime="430" output="#Mix4-Ch4" label="A och C snaps">
+    <Snapshot id="Snapshot-1">
+      <Command type="set" selector="#Mix2-Ch1-mute" variable="gain" value="1" id="Command-1" />
+      <Command type="set" selector="#BiquadFilterNode-13" variable="type" value="highshelf" id="Command-2" />
+      <Command type="set" selector="#BiquadFilterNode-13" variable="gain" value="0" id="Command-3" />
+      <Command type="set" selector="#BiquadFilterNode-13" variable="Q" value="1" id="Command-4" />
+      <Command type="set" selector="#BiquadFilterNode-13" variable="frequency" value="4000" id="Command-5" />
+      <Command type="set" selector="#BiquadFilterNode-14" variable="type" value="peaking" id="Command-6" />
+      <Command type="set" selector="#BiquadFilterNode-14" variable="gain" value="0" id="Command-7" />
+      <Command type="set" selector="#BiquadFilterNode-14" variable="Q" value="1" id="Command-8" />
+      <Command type="set" selector="#BiquadFilterNode-14" variable="frequency" value="400" id="Command-9" />
+      <Command type="set" selector="#BiquadFilterNode-15" variable="type" value="lowshelf" id="Command-10" />
+      <Command type="set" selector="#BiquadFilterNode-15" variable="gain" value="0" id="Command-11" />
+      <Command type="set" selector="#BiquadFilterNode-15" variable="Q" value="1" id="Command-12" />
+      <Command type="set" selector="#BiquadFilterNode-15" variable="frequency" value="150" id="Command-13" />
+      <Command type="set" selector="#StereoPannerNode-9" variable="pan" value="0" id="Command-14" />
+      <Command type="set" selector="#GainNode-9" variable="gain" value="0dB" id="Command-15" />
+    </Snapshot>
+    <Snapshot id="Snapshot-3">
+      <Command type="set" selector="#Mix2-Ch1-mute" variable="gain" value="1" id="Command-31" />
+      <Command type="set" selector="#BiquadFilterNode-13" variable="type" value="highshelf" id="Command-32" />
+      <Command type="set" selector="#BiquadFilterNode-13" variable="gain" value="-15" id="Command-33" />
+      <Command type="set" selector="#BiquadFilterNode-13" variable="Q" value="1" id="Command-34" />
+      <Command type="set" selector="#BiquadFilterNode-13" variable="frequency" value="4000" id="Command-35" />
+      <Command type="set" selector="#BiquadFilterNode-14" variable="type" value="highpass" id="Command-36" />
+      <Command type="set" selector="#BiquadFilterNode-14" variable="gain" value="-15" id="Command-37" />
+      <Command type="set" selector="#BiquadFilterNode-14" variable="Q" value="1" id="Command-38" />
+      <Command type="set" selector="#BiquadFilterNode-14" variable="frequency" value="400" id="Command-39" />
+      <Command type="set" selector="#BiquadFilterNode-15" variable="type" value="lowshelf" id="Command-40" />
+      <Command type="set" selector="#BiquadFilterNode-15" variable="gain" value="-15" id="Command-41" />
+      <Command type="set" selector="#BiquadFilterNode-15" variable="Q" value="1" id="Command-42" />
+      <Command type="set" selector="#BiquadFilterNode-15" variable="frequency" value="150" id="Command-43" />
+      <Command type="set" selector="#StereoPannerNode-9" variable="pan" value="0" id="Command-44" />
+      <Command type="set" selector="#GainNode-9" variable="gain" value="0dB" id="Command-45" />
+      <Command type="set" selector="#Mix2-Ch2-mute" variable="gain" value="1" id="Command-46" />
+      <Command type="set" selector="#StereoPannerNode-10" variable="pan" value="0" id="Command-47" />
+      <Command type="set" selector="#GainNode-10" variable="gain" value="0dB" id="Command-48" />
+    </Snapshot>
+    <Chain id="Mix2-Ch1">
+      <GainNode id="Mix2-Ch1-mute" label="Mute" gain="1" />
+      <BiquadFilterNode type="highshelf" label="High shelf" gain="0" Q="1" frequency="4000" id="BiquadFilterNode-13" />
+      <BiquadFilterNode type="peaking" label="High pass" gain="0" Q="1" frequency="400" id="BiquadFilterNode-14" />
+      <BiquadFilterNode type="lowshelf" label="High pass" gain="0" Q="1" frequency="150" id="BiquadFilterNode-15" />
+      <StereoPannerNode label="Pan" pan="0" id="StereoPannerNode-9" />
+      <GainNode label="Volume" gain="0dB" id="GainNode-9" />
+    </Chain>
+    <Chain id="Mix2-Ch2">
+      <GainNode id="Mix2-Ch2-mute" label="Mute" gain="1" />
+      <StereoPannerNode label="Pan" pan="0" id="StereoPannerNode-10" />
+      <GainNode label="Volume" gain="0dB" id="GainNode-10" />
+    </Chain>
+  </Mixer>
+  <Mixer id="Mixer-5" blend="1" transitionTime="867" output="#Mix4-Ch4" label="B snaps">
+    <Snapshot id="Snapshot-4">
+      <Command type="set" selector="#Mix3-Ch1-mute" variable="gain" value="0dB" id="Command-49" />
+      <Command type="set" selector="#BiquadFilterNode-16" variable="frequency" value="4000" id="Command-50" />
+      <Command type="set" selector="#BiquadFilterNode-16" variable="Q" value="1" id="Command-51" />
+      <Command type="set" selector="#BiquadFilterNode-16" variable="gain" value="0" id="Command-52" />
+      <Command type="set" selector="#BiquadFilterNode-17" variable="frequency" value="400" id="Command-53" />
+      <Command type="set" selector="#BiquadFilterNode-17" variable="Q" value="1" id="Command-54" />
+      <Command type="set" selector="#BiquadFilterNode-17" variable="gain" value="0" id="Command-55" />
+      <Command type="set" selector="#BiquadFilterNode-18" variable="frequency" value="150" id="Command-56" />
+      <Command type="set" selector="#BiquadFilterNode-18" variable="Q" value="1" id="Command-57" />
+      <Command type="set" selector="#BiquadFilterNode-18" variable="gain" value="0" id="Command-58" />
+      <Command type="set" selector="#StereoPannerNode-13" variable="pan" value="0" id="Command-59" />
+      <Command type="set" selector="#GainNode-13" variable="gain" value="0dB" id="Command-60" />
+    </Snapshot>
+    <Snapshot id="Snapshot-5">
+      <Command type="set" selector="#Mix3-Ch1-mute" variable="gain" value="0dB" id="Command-61" />
+      <Command type="set" selector="#BiquadFilterNode-16" variable="frequency" value="412" id="Command-62" />
+      <Command type="set" selector="#BiquadFilterNode-16" variable="Q" value="1" id="Command-63" />
+      <Command type="set" selector="#BiquadFilterNode-16" variable="gain" value="-40" id="Command-64" />
+      <Command type="set" selector="#BiquadFilterNode-17" variable="frequency" value="547" id="Command-65" />
+      <Command type="set" selector="#BiquadFilterNode-17" variable="Q" value="1.8" id="Command-66" />
+      <Command type="set" selector="#BiquadFilterNode-17" variable="gain" value="-40" id="Command-67" />
+      <Command type="set" selector="#BiquadFilterNode-18" variable="frequency" value="156" id="Command-68" />
+      <Command type="set" selector="#BiquadFilterNode-18" variable="Q" value="1" id="Command-69" />
+      <Command type="set" selector="#BiquadFilterNode-18" variable="gain" value="-40" id="Command-70" />
+      <Command type="set" selector="#StereoPannerNode-13" variable="pan" value="0" id="Command-71" />
+      <Command type="set" selector="#GainNode-13" variable="gain" value="0dB" id="Command-72" />
+    </Snapshot>
+    <Chain id="Mix3-Ch1">
+      <GainNode gain="0dB" id="Mix3-Ch1-mute" label="Mute" />
+      <BiquadFilterNode frequency="4000" Q="1" gain="0" type="highshelf" label="High shelf" id="BiquadFilterNode-16" />
+      <BiquadFilterNode frequency="400" Q="1" gain="0" type="peaking" label="Peaking" id="BiquadFilterNode-17" />
+      <BiquadFilterNode frequency="150" Q="1" gain="0" type="lowshelf" label="Low shelf" id="BiquadFilterNode-18" />
+      <StereoPannerNode pan="0" label="Pan" id="StereoPannerNode-13" />
+      <GainNode gain="0dB" label="Volume" id="GainNode-13" />
+    </Chain>
+  </Mixer>
+  <Mixer id="Mixer-7" label="D" blend="1" transitionTime="0" output="#Mix4-Ch4">
+    <Chain id="Mix5-Ch1">
+      <GainNode gain="1" id="Mix5-Ch1-mute" label="Mute" />
+      <StereoPannerNode pan="0" label="Pan" id="StereoPannerNode-18" />
+      <GainNode gain="0dB" label="Volume" id="GainNode-18" />
+    </Chain>
+    <Chain id="Mix5-Ch2">
+      <GainNode gain="1" id="Mix5-Ch2-mute" label="Mute" />
+      <StereoPannerNode pan="0" label="Pan" id="StereoPannerNode-19" />
+      <GainNode gain="0dB" label="Volume" id="GainNode-19" />
+    </Chain>
+  </Mixer>
+  <Mixer id="Mixer-6" blend="1" transitionTime="0" label="Huvudmixer">
+    <Chain id="Mix4-Ch1" label="Amb inne">
+      <GainNode gain="1" id="Mix4-Ch1-mute" label="Mute" />
+      <StereoPannerNode pan="0" label="Pan" id="StereoPannerNode-14" />
+      <GainNode gain="1.3dB" label="Volume" id="GainNode-14" />
+    </Chain>
+    <Chain id="Mix4-Ch2" label="Amb ute">
+      <GainNode gain="1" id="Mix4-Ch2-mute" label="Mute" />
+      <StereoPannerNode pan="0" label="Pan" id="StereoPannerNode-15" />
+      <GainNode gain="0dB" label="Volume" id="GainNode-15" />
+    </Chain>
+    <Chain id="Mix4-Ch3" label="Repliker">
+      <GainNode gain="1" id="Mix4-Ch3-mute" label="Mute" />
+      <StereoPannerNode pan="0" label="Pan" id="StereoPannerNode-16" />
+      <GainNode gain="3.5dB" label="Volume" id="GainNode-16" />
+    </Chain>
+    <Chain id="Mix4-Ch4" label="Musik">
+      <GainNode gain="1" id="Mix4-Ch4-mute" label="Mute" />
+      <StereoPannerNode pan="0" label="Pan" id="StereoPannerNode-17" />
+      <GainNode gain="-0.4dB" label="Volume" id="GainNode-17" />
+    </Chain>
+  </Mixer>
+</WAXML>

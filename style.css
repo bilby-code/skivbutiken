@@ -1,0 +1,604 @@
+
+html, body {
+	margin: 0px;
+	padding: 0px;
+	width: 100%;
+	height: 100%;
+}
+
+body {
+	background-color: black;
+}
+
+main {
+	background-color: white;
+	width: 1000px;
+	height: 562.5px;
+}
+
+.development-mode a:empty {
+	background-color: rgba(133, 133, 254, 0.4);
+	border: 1px solid rgba(37, 37, 117, 0.5);
+}
+
+a {
+	text-decoration: none;
+}
+
+body *.imusic-loading {
+	display: none;
+}
+body.imusic-loading *.imusic-loading {
+	animation: blinking 700ms infinite;
+	display: block;
+}@keyframes blinking {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+body.production-mode .waxml-open-button {
+	display: none;
+}
+
+.storefront-page {
+	overflow: hidden;
+}
+
+.crate-page {
+	background-image: url("images/skivbutikbakgrundback.png");
+	background-position: -162px -103px;
+	background-size: 1477px auto;
+	background-repeat: no-repeat;
+	background-color: #1b1208;
+}
+
+/* Lagren har proportionerna 2048 x 1366 och läggs som "cover" mitt på sidan (1000 x 667, beskuren upptill och nedtill) */
+.store-stage {
+	position: absolute;
+	left: 0;
+	top: -52px;
+	width: 1000px;
+	height: 667px;
+	pointer-events: none;
+}
+
+.store-layer {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.store-glow {
+	animation: crate-glow 3s ease-in-out infinite;
+}
+
+/* Glöden på skivbacken är dold tills Stinger-17 spelat färdigt (se script.js) */
+.storefront-page:not(.crate-glow-on) .store-glow {
+	display: none;
+}
+
+@keyframes crate-glow {
+	0%, 100% {
+		filter: drop-shadow(0 0 4px rgba(255, 150, 30, 0.5)) drop-shadow(0 0 10px rgba(255, 150, 30, 0.25));
+	}
+	50% {
+		filter: drop-shadow(0 0 8px rgba(255, 190, 70, 1)) drop-shadow(0 0 22px rgba(255, 160, 40, 0.9)) brightness(1.15);
+	}
+}
+
+.shopkeeper {
+	position: absolute;
+	left: 330px;
+	top: 205px;
+	width: 172px;
+	height: 170px;
+}
+
+.shopkeeper-frame {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	opacity: 0;
+	animation: shopkeeper-swap 4.5s steps(1, end) infinite;
+}
+
+.shopkeeper-frame:nth-child(1) {
+	width: 214px;
+	transform: translateX(-50%) scaleX(-1);
+	animation-delay: 0s;
+}
+
+.shopkeeper-frame:nth-child(2) {
+	width: 145px;
+	animation-delay: 1.5s;
+}
+
+.shopkeeper-frame:nth-child(3) {
+	width: 165px;
+	animation-delay: 3s;
+}
+
+@keyframes shopkeeper-swap {
+	0% {
+		opacity: 1;
+	}
+	33.333% {
+		opacity: 0;
+	}
+}
+
+.storefront-page .storefront-link,
+.outside-page .outside-link {
+	position: absolute;
+	inset: 0;
+	display: block;
+	z-index: 1;
+	cursor: pointer;
+}
+
+body.development-mode .storefront-page .storefront-link:empty,
+body.development-mode .outside-page .outside-link:empty {
+	background: transparent;
+	border: 0;
+}
+
+/* Lagren är 900 x 600 och täcker sidan som "cover" (1000 x 667, beskuren upptill och nedtill) */
+.outside-page {
+	background-color: #1b1208;
+}
+
+.outside-stage {
+	position: absolute;
+	left: 0;
+	top: -52px;
+	width: 1000px;
+	height: 667px;
+	pointer-events: none;
+}
+
+.outside-layer {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.outside-page.door-revealed .outside-door-glow {
+	animation: door-glow 3s ease-in-out infinite;
+}
+
+@keyframes door-glow {
+	0%, 100% {
+		filter: drop-shadow(0 0 2px rgba(255, 150, 30, 0.25));
+	}
+	50% {
+		filter: drop-shadow(0 0 5px rgba(255, 190, 70, 0.55)) drop-shadow(0 0 10px rgba(255, 160, 40, 0.35)) brightness(1.06);
+	}
+}
+
+/* Bara dörren är klickbar */
+.outside-page .outside-link {
+	inset: auto;
+	left: 290px;
+	top: 252px;
+	width: 90px;
+	height: 227px;
+}
+
+/* Skivback: omslagen står tätt i en back och faller framåt när man scrollar.
+   JS (script.js) sätter --d (djup bakåt i backen) och --f (0-1, hur långt omslaget fallit).
+   Pixelvärden används eftersom sidan har fast format (1000 x 562.5) */
+.tile-scroller {
+	perspective: 1600px;
+	perspective-origin: 50% 0%;
+	overflow: hidden;
+}
+
+.tile-scroller .tile {
+	--d: 0;
+	--f: 0;
+	--e: 0;
+	--p: 0;
+	--o: 0;
+	position: absolute;
+	left: 500px;
+	top: 85px;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding-top: 2px;
+	width: 320px;
+	height: 320px;
+	margin-left: -160px;
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	border-radius: 0;
+	font-size: 0.9em;
+	box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.45);
+	transform-origin: 50% 100%;
+	transform:
+		translateX(calc(var(--o) * -10px))
+		translateY(calc((var(--d) * -14px + var(--f) * 20px + var(--e) * 10px) * (1 - var(--o)) - var(--p) * 70px + var(--o) * 64px - 30px))
+		rotateX(calc((22deg - var(--f) * 28deg) * (1 - var(--o))))
+		scale(calc(1 + var(--p) * 0.06 + var(--o) * 0.13));
+	filter: brightness(calc(1 - var(--d) * 0.07));
+	transition: --p 450ms cubic-bezier(0.3, 1.4, 0.5, 1), --o 600ms ease-in-out;
+}
+
+/* Lådan sedd uppifrån: framstycke, bakstycke och två sidor som smalnar av
+   bakåt i perspektiv och omsluter skivorna */
+.tile-scroller .crate {
+	position: absolute;
+	left: 290px;
+	bottom: 65px;
+	width: 420px;
+	height: 439px;
+	z-index: 1000;
+	pointer-events: none;
+	filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.28));
+	background-color: transparent;
+	background-image: url("images/mjolkback_front@2x.png");
+	background-size: 100% auto;
+	background-position: 0% 0%;
+	background-repeat: no-repeat;
+}
+
+.tile-scroller .crate-sides {
+	position: absolute;
+	left: 290px;
+	bottom: 65px;
+	width: 420px;
+	height: 439px;
+	z-index: 50;
+	pointer-events: none;
+}
+
+.tile-scroller .crate-sides::before,
+.tile-scroller .crate-sides::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+.tile-scroller .crate-sides::before {
+	background-color: transparent;
+	background-image: url("images/mjolkback_side_left@2x.png");
+	background-size: 100% 100%;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.tile-scroller .crate-sides::after {
+	background-color: transparent;
+	background-image: url("images/mjolkback_side_right@2x.png");
+	background-size: 100% 100%;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.tile-scroller .crate-back {
+	position: absolute;
+	left: 290px;
+	bottom: 65px;
+	width: 420px;
+	height: 439px;
+	z-index: -1;
+	clip-path: polygon(40px 0, calc(100% - 40px) 0, 100% 185px, 100% 100%, 0 100%, 0 185px);
+	background-color: #b94b1b;
+	background-image: url("images/mjolkback_front@2x.png");
+	background-size: 100% auto;
+	background-position: 0% 0%;
+	background-repeat: no-repeat;
+}
+
+/* Albumomslag på skivorna. Texten finns kvar för tillgänglighet men döljs */
+.tile-scroller .tile {
+	background-size: cover;
+	background-position: center;
+	color: transparent;
+	font-size: 0;
+}
+
+.tile-scroller .tile:hover,
+.tile-scroller .tile:focus,
+.tile-scroller .tile:active,
+.tile-scroller .tile.picked,
+.tile-scroller .tile.out {
+	color: transparent !important;
+	outline: none;
+}
+
+.tile-scroller .tile:nth-of-type(1) { background-image: url("images/Skiva1.jpg"); }
+.tile-scroller .tile:nth-of-type(2) { background-image: url("images/Hugosskiva2.jpg"); }
+.tile-scroller .tile:nth-of-type(3) { background-image: url("images/Hugosskiva4.jpg"); }
+.tile-scroller .tile:nth-of-type(4) { background-image: url("images/Hugosskiva5.jpg"); }
+.tile-scroller .tile:nth-of-type(5) { background-image: url("images/Hugosskiva6.jpg"); }
+.tile-scroller .tile:nth-of-type(6) { background-image: url("images/Williamsskiva.jpg"); }
+.tile-scroller .tile:nth-of-type(7) { background-image: url("images/Williamsskiva3.jpg"); }
+.tile-scroller .tile:nth-of-type(8) { background-image: url("images/Williamsskiva4.jpg"); }
+.tile-scroller .tile:nth-of-type(9) { background-image: url("images/Williamsskiva5.jpg"); }
+.tile-scroller .tile:nth-of-type(10) { background-image: url("images/Williamsskiva6.jpg"); }
+
+/* Valt omslag hoppar rakt upp från sin plats i backen och rätas upp. --p animeras mjukt */
+@property --p {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+
+@property --o {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+
+.tile-scroller .tile.picked {
+	--p: 1;
+	filter: none;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* Andra klicket: lyft omslaget framför backen så hela framsidan syns */
+.tile-scroller .tile.out {
+	--o: 1;
+	z-index: 1002 !important;
+}
+
+/* Skivspelare på page4 */
+.turntable {
+	background: url("images/skivspelare.png") center / 100% 100% no-repeat;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.turntable .platter {
+	width: 74%;
+	aspect-ratio: 1 / 1;
+	border-radius: 50%;
+	background: transparent;
+}
+
+.turntable .record {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background: url("images/Hugos skiva.png") center / 100% 100% no-repeat;
+	position: relative;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+
+.turntable.scrubbing .record {
+	cursor: grabbing;
+}
+
+.turntable .record-label {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 34%;
+	height: 34%;
+	margin: -17% 0 0 -17%;
+	border-radius: 50%;
+	background: radial-gradient(circle, #222 0 4%, #d9482b 5%);
+}
+
+/* Tonarmsbildens vridpunkt är fäst över spelarens pivot */
+.turntable .tonearm {
+	width: 0;
+	height: 0;
+	left: 82.7%;
+	top: 25%;
+	transform: translate(1.7px, -5.4px) rotate(-14deg);
+	transform-origin: 21px 10px;
+	transition: transform 1.2s ease-in-out;
+	z-index: 2;
+}
+
+.turntable.arm-down .tonearm {
+	transform: rotate(8deg);
+}
+
+.turntable .tonearm-image {
+	position: absolute;
+	left: -43px;
+	top: -57px;
+	width: 90px;
+	height: auto;
+	transform-origin: 71.3% 20.2%;
+}
+
+.player-page {
+	background-image: url("images/IMG_9208.jpg");
+	background-position: center;
+	background-size: cover;
+}
+
+.turntable .start-stop {
+	position: absolute;
+	left: 2.5%;
+	top: 87.5%;
+	width: 9.2%;
+	height: 9.3%;
+	cursor: pointer;
+	z-index: 3;
+	border-radius: 8px;
+	animation: start-stop-glow 2.4s ease-in-out infinite;
+}
+
+/* Grönt glow på start/stop-knappen */
+@keyframes start-stop-glow {
+	0%, 100% { box-shadow: 0 0 6px 2px rgba(80, 255, 140, 0.35); }
+	50% { box-shadow: 0 0 14px 5px rgba(80, 255, 140, 0.7); }
+}
+
+/* 45-knappen till höger om start/stop */
+.turntable .speed-45 {
+	position: absolute;
+	left: 18%;
+	top: 94.5%;
+	width: 6%;
+	height: 3%;
+	cursor: pointer;
+	z-index: 3;
+	border-radius: 4px;
+	animation: speed-45-glow 2.4s ease-in-out infinite;
+}
+
+/* Blått glow på 45-knappen */
+@keyframes speed-45-glow {
+	0%, 100% { box-shadow: 0 0 6px 2px rgba(90, 170, 255, 0.35); }
+	50% { box-shadow: 0 0 14px 5px rgba(90, 170, 255, 0.7); }
+}
+
+/* Klickytorna på skivspelaren ska vara osynliga även i development-mode */
+body.development-mode .turntable .start-stop:empty,
+body.development-mode .turntable .speed-45:empty {
+	background: transparent;
+	border: 0;
+}
+
+/* Tillbakaknapp på sidan med skivbacken */
+.crate-back-button {
+	position: absolute;
+	left: 10px;
+	bottom: 10px;
+	width: 180px;
+	height: 120px;
+	z-index: 2000;
+	background: url("images/Tillbakabutiken.png") center / contain no-repeat;
+	cursor: pointer;
+}
+
+.development-mode .crate-back-button:empty {
+	background-color: transparent;
+	border: 0;
+}
+
+/* Diskret scrollinstruktion till vänster om skivbacken */
+.scroll-hint {
+	position: absolute;
+	left: 90px;
+	top: 250px;
+	width: 140px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 14px;
+	text-align: center;
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+	pointer-events: none;
+	z-index: 5;
+}
+
+.scroll-hint-mouse {
+	position: relative;
+	width: 40px;
+	height: 66px;
+	border: 3px solid rgba(255, 255, 255, 0.7);
+	border-radius: 22px;
+}
+
+.scroll-hint-mouse::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 12px;
+	width: 6px;
+	height: 12px;
+	margin-left: -3px;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.8);
+	animation: scroll-hint-wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-hint-wheel {
+	0% { opacity: 0; transform: translateY(0); }
+	30% { opacity: 1; }
+	100% { opacity: 0; transform: translateY(20px); }
+}
+
+/* Text vid skivbutiken på första sidan: något till höger om mitten, i höjdled centrerad */
+.outside-page .outside-text {
+	position: absolute;
+	left: 50%;
+	top: 60%;
+	width: 960px;
+	transform: translate(-50%, -50%);
+	cursor: pointer;
+	z-index: 2;
+	transition: opacity 800ms ease;
+	animation: outside-text-pulse 4s ease-in-out infinite;
+}
+
+/* Subtil in- och utzoomning. Texten fortsätter alltid att röra sig, även när musen är över den */
+@keyframes outside-text-pulse {
+	0%, 100% { scale: 1; }
+	50% { scale: 1.03; }
+}
+
+.outside-page .outside-text.faded {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.crate-back-button.back-to-street {
+	background-image: url("images/Tillbakagatan.png");
+}
+
+.crate-back-button.back-to-crate {
+	background-image: url("images/tillbakaskivbacken.png");
+}
+
+/* Inne i butiken: bara skivbacken och gubben är klickbara (sidans koordinater, 1000 x 562.5) */
+.storefront-page .storefront-link {
+	inset: auto;
+	left: 570px;
+	top: 303px;
+	width: 97px;
+	height: 102px;
+}
+
+.shopkeeper-hit {
+	position: absolute;
+	left: 330px;
+	top: 153px;
+	width: 172px;
+	height: 170px;
+	z-index: 1;
+	cursor: pointer;
+}
+
+/* Nedåtpil som pekar mot gubben och fortsätter synas efter klick */
+.shopkeeper-arrow {
+	position: absolute;
+	left: 443px;
+	top: 102px;
+	width: 32px;
+	height: 46px;
+	z-index: 1;
+	pointer-events: none;
+	background: #ffd23e;
+	clip-path: polygon(34% 0, 66% 0, 66% 50%, 100% 50%, 50% 100%, 0 50%, 34% 50%);
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+	animation: shopkeeper-arrow-bounce 1.2s ease-in-out infinite;
+	transform: rotate(35deg);
+}
+
+@keyframes shopkeeper-arrow-bounce {
+	0%, 100% { transform: translate(0, 0) rotate(35deg); }
+	50% { transform: translate(-6px, 6px) rotate(35deg); }
+}

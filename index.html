@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+	<head>
+		<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+		<link rel="icon" type="image/x-icon" href="favicon.ico">
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="mobile-web-app-capable" content="yes">
+		<link href="plugins/bootstrap.min.css" rel="stylesheet">
+		<script src="plugins/bootstrap.bundle.min.js"></script>
+		<link href="fonts.css" rel="stylesheet" type="text/css" />
+		<link href="style.css" rel="stylesheet" type="text/css" />
+
+		<title>Template</title>
+	</head>
+
+
+	<body class="development-mode">
+
+		<main class="max-size">
+
+			<section id="page1" class="transition-duration-1000ms outside-page">
+				<div class="outside-stage">
+					<img class="outside-layer" src="images/skivbutik utomhus3.png" alt="">
+					<img class="outside-layer outside-door-glow" src="images/skivbutik utomhus2.png" alt="">
+				</div>
+				<a class="outside-link" href="#page2" aria-label="Gå in i skivbutiken"></a>
+				<img class="outside-text" src="images/text vid skivbutik.png" alt="">
+			</section>
+
+			<section id="page2" class="transition-duration-1000ms storefront-page">
+				<div class="store-stage">
+					<img class="store-layer" src="images/Skivbutikny.png" alt="">
+					<div class="shopkeeper">
+						<img class="shopkeeper-frame" src="images/rockgubben.png" alt="Rockgubben bakom disken">
+						<img class="shopkeeper-frame" src="images/rockgubbe2_alfa.png" alt="">
+						<img class="shopkeeper-frame" src="images/rockgubbe3_alfa.png" alt="">
+					</div>
+					<img class="store-layer" src="images/Skivbutikny (2).png" alt="">
+					<img class="store-layer store-glow" src="images/Skivbutikny (1).png" alt="">
+				</div>
+				<a class="storefront-link" data-waxml-click-wait=".B->location='#page3'" data-waxml-click-trig=".B" aria-label="Gå till skivbacken"></a>
+				<div class="shopkeeper-hit" aria-label="Prata med rockgubben"></div>
+				<div class="shopkeeper-arrow" aria-hidden="true"></div>
+				<a class="crate-back-button back-to-street" href="#page1" aria-label="Tillbaka till gatan"></a>
+			</section>
+
+			<section id="page3" class="transition-duration-1000ms crate-page">
+				<div class="tile-scroller left-1 top-0 width-98 height-100">
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/bilbylåt_mono.mp3" data-label="images/Svartskiva1.png">Knapp 1</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/Climbing.wav" data-label="images/Svartskiva2.png">Knapp 2</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/Going Mad.wav" data-label="images/svartskiva3.png">Knapp 3</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/HADE.mp3" data-label="images/svartskiva4.png">Knapp 4</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/Kassett.mp3" data-label="images/svartskiva5.png">Knapp 5</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/Sigfrid.mp3" data-label="images/svartskiva6.png">Knapp 6</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/Tiger.mp3" data-label="images/svartskiva7.png">Knapp 7</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/Tompa Kofot.wav" data-label="images/svartskiva8.png">Knapp 8</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/Varm Dag.mp3" data-label="images/svartskiva9.png">Knapp 9</a>
+					<a class="btn btn-primary tile" href="#page4" data-track="audio/where did she g kasett.mp3" data-label="images/svartskiva10.png">Knapp 10</a>
+					<div class="crate-back"></div>
+					<div class="crate-sides"></div>
+					<div class="crate"></div>
+				</div>
+				<div class="scroll-hint" aria-hidden="true">
+					<div class="scroll-hint-mouse"></div>
+				</div>
+				<a class="crate-back-button" data-waxml-click-wait=".C->location='#page2'" data-waxml-click-trig=".C" aria-label="Tillbaka till butiken"></a>
+			</section>
+
+			<section id="page4" class="transition-duration-1000ms player-page">
+				<div class="turntable left-50 top-50 translate-middle width-60 height-80">
+					<div class="platter left-40 top-50 translate-middle">
+						<div class="record"></div>
+					</div>
+					<div class="tonearm left-79 top-24">
+						<img class="tonearm-image" src="images/tonarm.png" alt="">
+					</div>
+					<a class="start-stop" data-turntable-toggle role="button" aria-label="Start/Stop"></a>
+					<a class="speed-45" role="button" aria-label="45 rpm"></a>
+				</div>
+				<a class="crate-back-button back-to-crate" href="#page3" aria-label="Tillbaka till skivbacken"></a>
+			</section>
+
+			<section id="page5" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 5</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+			<section id="page6" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 6</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+			<section id="page7" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 7</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+			<section id="page8" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 8</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+			<section id="page9" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 9</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+			<section id="page10" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 10</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+			<section id="page11" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 11</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+			<section id="page12" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 12</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+			<section id="page13" class="transition-duration-1000ms">
+				<h1 class="left-50 top-50 translate-middle text-center">Sida 13</h1>
+				<a class="btn btn-primary top-99 left-1 translate-bottom-left" href="#page3">Tillbaka</a>
+			</section>
+
+		</main>
+
+
+		<script src="plugins/max.size.js"></script>
+		<script src="waxml.js" data-source="wa.xml"></script>
+		<script src="plugins/script.js"></script>
+		<script src="script.js"></script>
+
+
+	</body>
+</html>
